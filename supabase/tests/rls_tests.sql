@@ -216,7 +216,19 @@ select pg_temp.check((select count(*) = 0 from public.ai_conversations), 'even a
 rollback;
 
 -- ---- Account deletion
-delete from auth.users where id = '00000000-0000-0000-0000-00000000000a';
+begin;
+set local role anon;
+do $$ begin
+  perform public.delete_my_account();
+  raise exception 'FAILED: anonymous visitor called delete_my_account';
+exception when insufficient_privilege then raise notice 'ok: visitors cannot call account deletion';
+end $$;
+rollback;
+begin;
+select pg_temp.act_as('00000000-0000-0000-0000-00000000000a');
+select public.delete_my_account();
+commit;
+select pg_temp.check((select count(*) = 3 from auth.users), 'members can delete only their own account');
 select pg_temp.check((select count(*) = 0 from public.goals) and (select count(*) = 0 from public.ai_conversations), 'deleting an account removes its private data');
 
 \echo ALL RLS TESTS PASSED

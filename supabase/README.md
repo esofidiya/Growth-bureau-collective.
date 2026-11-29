@@ -3,7 +3,7 @@
 ## Files
 
 - `migrations/`: database schema, applied in filename order. Run each file once in the Supabase SQL Editor, or apply them with `supabase db push`.
-- `tests/rls_tests.sql`: 40 Row Level Security checks, run against a local PostgreSQL.
+- `tests/rls_tests.sql`: 42 Row Level Security checks, run against a local PostgreSQL.
 - `tests/supabase_stub.sql`: a minimal stand-in for Supabase's `auth` schema and roles, for local testing only. Never run it on the real project.
 
 ## Testing locally
